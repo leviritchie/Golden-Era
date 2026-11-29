@@ -322,7 +322,8 @@ if (Test-Path -LiteralPath $OutputShaPath) {
 }
 New-Item -ItemType Directory -Path (Split-Path -Parent $OutputZipPath) -Force | Out-Null
 
-Compress-Archive -Path (Join-Path $StageRoot "*") -DestinationPath $OutputZipPath -Force
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory($StageRoot, $OutputZipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
 $zipHash = (Get-FileHash -LiteralPath $OutputZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 Set-Content -LiteralPath $OutputShaPath -Value "$zipHash  $(Split-Path -Leaf $OutputZipPath)" -Encoding ASCII
 

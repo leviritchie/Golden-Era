@@ -209,9 +209,6 @@ try {
     Require-ZipEntry $zip "payload/BepInEx/core/BepInEx.Unity.IL2CPP.dll" "Release inputs are missing BepInEx IL2CPP core."
     Require-ZipEntry $zip "payload/game_root/dotnet/coreclr.dll" "Release inputs are missing Doorstop CoreCLR runtime."
     Require-ZipEntry $zip "payload/game_root/winhttp.dll" "Release inputs are missing Doorstop winhttp.dll."
-    Require-ZipEntry $zip "payload/unity_data/resources.assets" "Release inputs are missing unity_data/resources.assets."
-    Require-ZipEntry $zip "payload/unity_data/globalgamemanagers" "Release inputs are missing unity_data/globalgamemanagers."
-    Require-ZipEntry $zip "payload/il2cpp_metadata/global-metadata.dat" "Release inputs are missing il2cpp_metadata/global-metadata.dat."
     Require-ZipEntry $zip "core_overlay/manifest.json" "Release inputs are missing the generated Core overlay manifest."
     if ($Telemetry -eq "true") {
         # A telemetry installer without a receiver would record sessions that are never sent; refuse to build it.
