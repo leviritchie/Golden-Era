@@ -32,9 +32,9 @@ internal static class InstallerBackend
     private const long DiskSpaceMarginBytes = 1_000_000_000L;
     private const ulong CompatibleSteamAppId = 3105440;
     private const ulong CompatibleSteamDepotId = 3105441;
-    private const ulong CompatibleSteamManifestId = 4978387957666966642;
-    private const string CompatibleGameAssemblySha256 = "caadfd5a5b07afdde2c60b17082cbb3d29a11d84a2137932043335807c733ab6";
-    private const string CompatibleCoreZipSha256 = "39a99ba481c0dc3ed02884ba61e4a1590864423fff8218e688e125c2b1562a0d";
+    private const ulong CompatibleSteamManifestId = 879559013570736627;
+    private const string CompatibleGameAssemblySha256 = "999bcaf668cc6a73ed8e2de590917dd6a0dc22f1c1f0538dbfff8955696bd764";
+    private const string CompatibleCoreZipSha256 = "fe105de186d4610dfdfa06296bfbef1f70e86dddc533c22bf6387ca4a0d88f1d";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -1404,7 +1404,7 @@ popd
         if (!string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException(
-                $"The selected folder's {label} is not from Olden Era build 26640613 (expected SHA-256 {expected}, found {actual}). " +
+                $"The selected folder's {label} is not from Olden Era build 27416097 (expected SHA-256 {expected}, found {actual}). " +
                 $"Steam may have updated the game. Download the pinned build with the Steam console command \"{CompatibleSteamDepotCommand}\" and select that depot folder.");
         }
     }
