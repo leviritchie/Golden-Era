@@ -19,9 +19,9 @@ $OverlayDir = Join-Path $StageRoot "core_overlay"
 $OutputZipPath = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot $OutputZip))
 $OutputShaPath = "$OutputZipPath.sha256"
 
-# Must match InstallerBackend.cs CompatibleCoreZipSha256 (Steam build 27416097, depot manifest 879559013570736627).
-$PinnedInstallerCleanCoreZipSha256 = "fe105de186d4610dfdfa06296bfbef1f70e86dddc533c22bf6387ca4a0d88f1d"
-$PinnedInstallerCleanCoreZipBytes = [int64]13847775
+# Must match InstallerBackend.cs CompatibleCoreZipSha256 (Steam build 27570980, depot manifest 4577316313301086627).
+$PinnedInstallerCleanCoreZipSha256 = "3f7843edfbd69889b74d3ee84191d3929a7b9dc9ab6a6184b27c49879d7751a0"
+$PinnedInstallerCleanCoreZipBytes = [int64]13848058
 
 function Require-Path($Path, $Message) {
     if (-not (Test-Path -LiteralPath $Path)) {
@@ -36,11 +36,11 @@ function Assert-PinnedInstallerCleanCore($CoreZip) {
     if ($actualBytes -ne $PinnedInstallerCleanCoreZipBytes -or
         -not $actualHash.Equals($PinnedInstallerCleanCoreZipSha256, [System.StringComparison]::OrdinalIgnoreCase)) {
         throw @"
-CleanReleaseCore does not match the installer-pinned Steam build 27416097 Core.zip.
+CleanReleaseCore does not match the installer-pinned Steam build 27570980 Core.zip.
   expected SHA-256: $PinnedInstallerCleanCoreZipSha256 ($PinnedInstallerCleanCoreZipBytes bytes)
   actual   SHA-256: $actualHash ($actualBytes bytes)
   path: $CoreZip
-Use: download_depot 3105440 3105441 879559013570736627
+Use: download_depot 3105440 3105441 4577316313301086627
 "@
     }
 }
